@@ -1,0 +1,221 @@
+@use '../../styles/cor_modelo.scss' as *;
+
+// 3. Container Principal da Página
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 30px;
+  // Garante que o footer fique no final em páginas curtas
+  min-height: calc(100vh - 140px); // (100% altura - 70px navbar - 70px footer)
+  box-sizing: border-box;
+
+  h1 {
+    color: $azul-escuro-framewise;
+    margin-top: 0;
+    margin-bottom: 25px;
+  }
+}
+
+// 4. Estilos do Formulário
+form {
+  .card {
+    background: $branco-puro;
+    border: 1px solid $cinza-claro-framewise;
+    border-radius: 8px;
+    padding: 20px 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    h3 {
+      color: $azul-escuro-framewise;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid $cinza-claro-framewise;
+    }
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .form-group {
+    flex: 1; // Faz os campos crescerem e dividirem espaço
+    min-width: 250px; // Ajuda na responsividade
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    label {
+      font-weight: bold;
+      font-size: 0.9em;
+      color: $preto-texto-secundario;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid $cinza-claro-framewise;
+      border-radius: 6px;
+      background-color: $branco-puro;
+      box-sizing: border-box;
+      font-size: 1em;
+    }
+
+    .input-readonly {
+      background-color: #f4f7fa; // $fundo-pagina
+      color: $cinza-medio-framewise;
+      cursor: not-allowed;
+    }
+  }
+
+  // 5. Estilos da Seção de Itens
+  .lista-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .btn-add {
+    background-color: $azul-claro-framewise;
+    color: $branco-puro;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: darken($azul-claro-framewise, 10%);
+    }
+  }
+
+  .lista-itens-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .item-card {
+    border: 1px solid $cinza-claro-framewise;
+    border-radius: 8px;
+    background: #fdfdfd; // Um branco levemente diferente do card-pai
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+
+    .item-card-header {
+      padding: 12px 15px;
+      background: #f9f9f9;
+      border-bottom: 1px solid $cinza-claro-framewise;
+      display: flex;
+      justify-content: space-between;
+      
+      strong { font-size: 1.1em; color: $preto-texto-secundario; }
+      span { color: $cinza-medio-framewise; font-size: 0.9em; }
+    }
+
+    .item-card-body {
+      padding: 15px;
+      flex-grow: 1;
+      p {
+        margin: 0 0 10px 0;
+        font-size: 0.95em;
+        color: $cinza-medio-framewise;
+        &:last-child { margin-bottom: 0; }
+        strong { color: $preto-texto-secundario; }
+      }
+    }
+
+    .item-card-actions {
+      padding: 10px 15px;
+      border-top: 1px solid $cinza-claro-framewise;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+  }
+
+  // Botões de ação do Card
+  .btn-edit, .btn-remove {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9em;
+  }
+
+  .btn-edit {
+    background-color: $cor-aviso;
+    color: $cor-aviso-texto;
+    &:hover { background-color: darken($cor-aviso, 10%); }
+  }
+
+  .btn-remove {
+    background-color: $cor-perigo;
+    color: $branco-puro;
+    &:hover { background-color: darken($cor-perigo, 10%); }
+  }
+
+  .aviso-vazio {
+    text-align: center;
+    color: $cinza-medio-framewise;
+    font-style: italic;
+    padding: 40px 0;
+  }
+
+  // 6. Rodapé do Formulário
+  .footer-pedido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid $cinza-claro-framewise;
+  }
+
+  .total-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    
+    label {
+      font-size: 1.2em;
+      font-weight: bold;
+      color: $preto-texto-secundario;
+    }
+
+    .input-total {
+      font-size: 2em;
+      font-weight: bold;
+      color: $azul-escuro-framewise;
+      border: none;
+      background: transparent;
+      padding: 0;
+      width: 180px;
+      text-align: left;
+    }
+  }
+
+  .btn-finalizar {
+    background-color: $cor-sucesso;
+    color: $branco-puro;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: darken($cor-sucesso, 10%);
+    }
+  }
+}

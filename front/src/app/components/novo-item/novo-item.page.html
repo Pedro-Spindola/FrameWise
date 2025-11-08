@@ -1,0 +1,145 @@
+<div class="modal-backdrop">
+ <div class="modal-content">
+ 
+  <h2>{{ itemParaEditar ? 'Editar Item' : 'Adicionar Novo Item' }}</h2>
+ 
+  <form [formGroup]="formItem" (ngSubmit)="salvar()">
+
+   <div class="modal-layout">
+   
+    <div class="layout-left">
+    
+     <div class="form-group">
+      <label>Descrição*:</label>
+      <input type="text" formControlName="descricao">
+     </div>
+ 
+     <div class="row">
+      <div class="form-group">
+        <label>Largura (mm)*:</label>
+        <input type="number" formControlName="largura">
+      </div>
+      <div class="form-group">
+        <label>Altura (mm)*:</label>
+        <input type="number" formControlName="altura">
+      </div>
+     </div>
+ 
+     <div class="row">
+      <div class="form-group">
+        <label>Perfil*:</label>
+        <select formControlName="perfil">
+         <option [ngValue]="null">Selecione...</option>
+         <option *ngFor="let p of perfis" [ngValue]="p">{{ p.nome }} - R$ {{ p.valor }}</option>
+        </select>
+       </div>
+   
+       <div class="form-group">
+        <label>Cor*:</label>
+        <select formControlName="cor">
+          <option [ngValue]="null">Selecione...</option>
+          <option *ngFor="let c of cores" [ngValue]="c">{{ c.nome }}</option>
+        </select>
+       </div>
+     </div>
+ 
+     <div class="row">
+      <div class="form-group">
+        <label>Vidro*:</label>
+        <select formControlName="vidro">
+          <option [ngValue]="null">Selecione...</option>
+          <option *ngFor="let v of vidros" [ngValue]="v">{{ v.nome }}</option>
+        </select>
+       </div>
+       <div class="form-group">
+        <label>Puxador*:</label>
+        <select formControlName="puxador">
+          <option [ngValue]="null">Selecione...</option>
+          <option *ngFor="let pux of puxadores" [ngValue]="pux">{{ pux.nome }}</option>
+        </select>
+       </div>
+     </div>
+ 
+     <div class="row">
+      <div class="form-group">
+        <label>Lado de Abertura*:</label>
+        <select formControlName="lado">
+          <option [ngValue]="null">Selecione...</option>
+          <option *ngFor="let l of lados" [value]="l">{{ l }}</option>
+        </select>
+      </div>
+       <div class="form-group">
+        <label>Furos*:</label>
+        <select formControlName="furos">
+          <option [ngValue]="null">Selecione...</option>
+          <option [ngValue]="2">2</option>
+          <option [ngValue]="3">3</option>
+          <option [ngValue]="4">4</option>
+          <option [ngValue]="5">5</option>
+          <option [ngValue]="6">6</option>
+          <option [ngValue]="7">7</option>
+          <option [ngValue]="8">8</option>
+        </select>
+      </div>
+      </div>
+ 
+     <div class="checkbox-group">
+      <label>
+       <input type="checkbox" formControlName="mascara"> Máscara?
+      </label>
+      <label>
+       <input type="checkbox" formControlName="lapidacao"> Lapidação?
+      </label>
+     </div>
+
+    </div>
+    <div class="layout-right">
+     
+      <div class="prancheta">
+
+        <div class="porta-perfil"
+            [ngStyle]="getDesenhoEstilo()"
+            [ngClass]="{ 
+              'visivel': formItem.get('largura')?.value && formItem.get('altura')?.value,
+              'cor-branco': formItem.get('cor')?.value?.nome === 'Branco',
+              'cor-preto': formItem.get('cor')?.value?.nome !== 'Branco'
+            }">
+       
+        <div class="porta-vidro"></div>
+
+        <div class="porta-puxador"
+         *ngIf="formItem.get('puxador')?.value"
+         [ngClass]="{
+          'lado-esquerdo': formItem.get('lado')?.value === 'ESQUERDO',
+          'lado-direito': formItem.get('lado')?.value === 'DIREITO'
+         }">
+       </div>
+
+        <div class="porta-furos-container"
+          [ngClass]="{
+            'lado-esquerdo': formItem.get('lado')?.value === 'ESQUERDO',
+            'lado-direito': formItem.get('lado')?.value === 'DIREITO'
+          }">
+         
+          <div class="porta-furo"
+            *ngFor="let i of [2,3,4,5,6,7,8].slice(0, formItem.get('furos')?.value || 0)">
+          </div>
+
+        </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="actions">
+    <button type="button" (click)="cancelar()" class="btn-cancel">Cancelar</button>
+   
+    <button type="submit" [disabled]="!formItem.valid" class="btn-save">
+     {{ itemParaEditar ? 'Atualizar Item' : 'Adicionar Item' }}
+    </button>
+   </div>
+
+  </form>
+ </div>
+</div>

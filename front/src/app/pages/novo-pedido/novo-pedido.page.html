@@ -1,0 +1,109 @@
+<app-nav-bar/>
+<div class="container">
+  
+  <h1>{{ pedidoParaEditar ? 'Editar Pedido N° ' + pedidoParaEditar.id : 'Novo Pedido' }}</h1>
+
+  <form [formGroup]="formPedido">
+    
+    <div class="card header-pedido">
+        <div class="row">
+            <div class="form-group">
+                <label>Nº Pedido:</label>
+                <input type="text" formControlName="id" readonly class="input-readonly">
+            </div>
+            <div class="form-group">
+                <label>Data:</label>
+                <input type="text" formControlName="data" readonly class="input-readonly">
+            </div>
+            <div class="form-group">
+                <label>Instituição:</label>
+                <input type="text" formControlName="instituicao" readonly class="input-readonly">
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Dados do Cliente</h3>
+        <div class="row">
+            <div class="form-group">
+                <label>Cliente*:</label>
+                <select formControlName="cliente">
+                    <option [ngValue]="null">Selecione um cliente...</option>
+                    <option *ngFor="let c of clientes" [ngValue]="c">{{ c.nome }} ({{ c.documento }})</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Vendedor*:</label>
+                <select formControlName="funcionario">
+                    <option [ngValue]="null">Selecione...</option>
+                    <option *ngFor="let f of funcionarios" [ngValue]="f">{{ f.nome }}</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Status:</label>
+                <select formControlName="status">
+                    <option *ngFor="let s of statusOpcoes" [value]="s">{{ s }}</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+      <div class="lista-header">
+        <h3>Itens do Pedido</h3>
+        <button type="button" (click)="abrirModalNovoItem()" class="btn-add">+ Adicionar Item</button>
+      </div>
+
+      <div class="lista-itens-container" *ngIf="listaItens.length > 0; else semItens">
+        
+        <div *ngFor="let item of listaItens" class="item-card">
+          <div class="item-card-header">
+            <strong>{{ item.descricao }}</strong>
+            <span>({{ item.largura }}mm x {{ item.altura }}mm)</span>
+          </div>
+          <div class="item-card-body">
+            <p><strong>Vidro:</strong> {{ item.vidro.nome }}</p>
+            <p><strong>Perfil:</strong> {{ item.perfil.nome }} (Cor: {{ item.cor.nome }})</p>
+            <p><strong>Puxador:</strong> {{ item.puxador.nome }}</p>
+            <p><strong>Extras:</strong> 
+              {{ item.mascara ? 'Mascara' : '' }} 
+              {{ item.lapidacao ? 'Lapidação' : '' }}
+            </p>
+          </div>
+          <div class="item-card-actions">
+            <button type="button" (click)="abrirModalParaEditar(item)" class="btn-edit">Editar</button>
+            <button type="button" (click)="removerItem(item)" class="btn-remove">Remover</button>
+          </div>
+        </div>
+
+      </div>
+      
+      <ng-template #semItens>
+        <p class="aviso-vazio">Nenhum item adicionado ainda.</p>
+      </ng-template>
+    </div>
+
+    <div class="footer-pedido">
+        <div class="total-area">
+            <label>Valor Total (R$):</label>
+            <span class="input-total">
+                {{ formPedido.get('valorTotal')?.value | currency:'BRL' }}
+            </span>
+        </div>
+      
+        <button type="button" (click)="salvarPedido()" class="btn-finalizar">
+            {{ pedidoParaEditar ? 'ATUALIZAR PEDIDO' : 'SALVAR PEDIDO' }}
+        </button>
+    </div>
+
+  </form>
+
+  <app-novo-item 
+    *ngIf="exibirModalItem" 
+    [itemParaEditar]="itemSendoEditado"       
+    (aoSalvarItem)="salvarItemNaLista($event)" 
+    (aoCancelar)="fecharModalItem()">
+  </app-novo-item>
+
+</div>
+<app-footer/>

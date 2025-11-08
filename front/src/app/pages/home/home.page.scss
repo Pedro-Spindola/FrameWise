@@ -1,0 +1,80 @@
+@use '../../styles/cor_modelo.scss' as *;
+
+/*
+  IMPORTANTE: O 'main' antigo que ocupava a tela toda foi removido.
+  A cor de fundo da página agora deve ficar no seu styles.scss global.
+  Ex:
+  body {
+    background-color: $fundo-pagina;
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+*/
+
+.home-container {
+  width: 100%;
+  max-width: 1200px; // Um container centralizado para o conteúdo
+  margin: 40px auto;   // 40px de espaço do navbar
+  padding: 20px;
+  text-align: center;
+  box-sizing: border-box;
+
+  h1 {
+    font-size: 2.5em;
+    color: $azul-escuro-framewise;
+    margin-bottom: 10px;
+  }
+
+  .subtitulo {
+    font-size: 1.2em;
+    color: $cinza-medio-framewise;
+    margin-bottom: 50px; // Mais espaço antes dos botões
+  }
+}
+
+.menu-grid {
+  display: grid;
+  // Cria colunas de no mínimo 250px e no máximo 1fr (fração igual)
+  // Isso torna o grid responsivo automaticamente
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  justify-content: center;
+}
+
+.menu-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 180px;
+  background-color: $branco-puro;
+  border-radius: 15px;
+  // Sombra suave
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  .card-icon {
+    // Placeholder para o ícone
+    // Troque por <img> ou <mat-icon> etc.
+    font-size: 2.5em;
+    color: $azul-claro-framewise;
+    margin-bottom: 20px;
+  }
+
+  a {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: $preto-texto-secundario;
+    text-decoration: none;
+    text-align: center;
+  }
+
+  // Efeito ao passar o mouse
+  &:hover {
+    transform: translateY(-5px); // Levanta o card
+    // Sombra mais forte usando a cor azul da paleta
+    box-shadow: 0 8px 20px rgba(42, 159, 216, 0.2); 
+  }
+}

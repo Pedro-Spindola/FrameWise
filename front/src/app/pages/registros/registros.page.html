@@ -1,0 +1,62 @@
+<app-nav-bar></app-nav-bar>
+
+<main class="registro-container">
+  
+  <div class="header-pagina">
+    <h1>Registros de Orçamentos e Pedidos</h1>
+    <a [routerLink]="['/pedido']" class="btn-novo">+ Novo Pedido</a>
+  </div>
+
+  <div class="tabela-wrapper">
+    <table class="registro-tabela">
+      
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Data</th>
+          <th>Cliente</th>
+          <th>Qtd. Itens</th>
+          <th>Valor (R$)</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngIf="listaPedidos.length === 0">
+          <td colspan="7" class="linha-vazia">Nenhum registro encontrado.</td>
+        </tr>
+        
+        <tr *ngFor="let pedido of listaPedidos">
+          <td>{{ pedido.id }}</td>
+          
+          <td>{{ pedido.data }}</td>
+          
+          <td>{{ pedido.cliente.nome }}</td>
+          
+          <td>{{ pedido.item.length }}</td>
+          
+          <td>{{ pedido.valor | currency:'BRL' }}</td>
+          
+          <td>
+            <span class="status-badge" [ngClass]="getStatusClass(pedido.status)">
+              {{ pedido.status }}
+            </span>
+          </td>
+          
+          <td class="coluna-acoes">
+            <a [routerLink]="['/pedido', pedido.id]" class="btn-acao btn-editar">
+              Editar
+            </a>
+            <button (click)="remover(pedido.id)" class="btn-acao btn-remover">
+              Remover
+            </button>
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+</main>
+
+<app-footer></app-footer>

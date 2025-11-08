@@ -1,0 +1,32 @@
+<div class="modal-backdrop">
+  <div class="modal-content">
+    
+    <h2>{{ itemParaEditar ? 'Editar' : 'Novo' }} {{ tipoProduto }}</h2>
+    
+    <form [formGroup]="formProduto" (ngSubmit)="salvar()">
+      
+      <div class="form-group" *ngIf="itemParaEditar">
+        <label>ID:</label>
+        <input type="text" formControlName="id" readonly>
+      </div>
+
+      <div class="form-group">
+        <label>Nome*:</label>
+        <input type="text" formControlName="nome">
+      </div>
+
+      <div class="form-group">
+        <label>Valor (R$)*:</label>
+        <input type="number" formControlName="valor">
+      </div>
+
+      <div class="actions">
+        <button type="button" (click)="cancelar()" class="btn-cancel">Cancelar</button>
+        <button type="submit" [disabled]="!formProduto.valid" class="btn-save">
+          {{ itemParaEditar ? 'Atualizar' : 'Salvar' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

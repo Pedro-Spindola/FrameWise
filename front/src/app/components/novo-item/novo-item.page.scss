@@ -1,0 +1,254 @@
+@use '../../styles/cor_modelo.scss' as *;
+
+// 3. Fundo do Modal
+.modal-backdrop {
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ background: rgba(0, 0, 0, 0.6);
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ z-index: 1000;
+}
+
+// 4. Conteúdo do Modal
+.modal-content {
+ background: $branco-puro;
+ padding: 25px 30px;
+ border-radius: 8px;
+ width: 90%;
+ max-width: 1100px; // Modal largo para duas colunas
+ max-height: 90vh;
+ overflow-y: auto;
+ box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+
+ h2 {
+  color: $azul-escuro-framewise;
+  margin-top: 0;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid $cinza-claro-framewise;
+ }
+}
+
+// 5. Estilos do Formulário
+form {
+
+ // Container do Layout (Esquerda e Direita)
+ .modal-layout {
+  display: flex;
+  gap: 30px;
+ }
+
+ // Coluna da Esquerda (Inputs)
+ .layout-left {
+  flex: 3; // Ocupa 2/3 do espaço
+ }
+
+ // Coluna da Direita (Desenho)
+ .layout-right {
+  flex: 2; // Ocupa 1/3 do espaço
+  display: flex;
+  flex-direction: column;
+
+  // A "Prancheta" onde o desenho fica
+  .prancheta {
+   width: 100%;
+      max-width: 300px;
+      margin: 0 auto 20px auto;      
+      // --- MUDANÇAS AQUI ---
+      height: 515px; // 1. Altura FIXA (para o limite)
+      max-height: 515px;
+      display: flex;             
+      justify-content: center;   
+      align-items: center;
+
+   // O container principal do desenho (Perfil)
+   .porta-perfil {
+      // --- MUDANÇAS AQUI ---
+      // Oculto por padrão, até o [ngClass] o tornar visível
+      visibility: hidden; 
+      
+      // O [ngStyle] vai definir 'width' e 'height'
+      
+      padding: 20px; 
+      box-sizing: border-box;
+      position: relative;
+      transition: all 0.2s ease-in-out; // Animação suave
+
+      // Classes de cor (substituindo o [ngStyle] do HTML)
+      background-color: #E0BBE4; // Cor Padrão (Rosa)
+      &.cor-branco { background-color: #f0f0f0; }
+      &.cor-preto { background-color: #444; } // Ou outra cor
+      
+      &.visivel {
+        visibility: visible;
+      }
+    }
+
+   // O Vidro (Azul)
+   .porta-vidro {
+    width: 100%;
+    height: 100%;
+    background-color: #cceeff; // Cor Padrão (Azul)
+    border: 1px solid $cinza-medio-framewise;
+   }
+
+   // O Puxador (Amarelo)
+   .porta-puxador {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 100px; // Altura (simulada)
+    background-color: #FFD700; // Cor Padrão (Amarelo)
+    border: 1px solid #a38a00;
+    border-radius: 4px;
+   
+    // CORREÇÃO AQUI: Adicionadas classes de lado
+    &.lado-direito {
+      right: 0; // Fica no padding direito
+    }
+    &.lado-esquerdo {
+      left: 0; // Fica no padding esquerdo
+    }
+    }
+
+   // Container dos Furos
+   .porta-furos-container {
+    position: absolute;
+    top: 15px;
+    bottom: 15px;
+    width: 20px;
+   
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+
+    // Classes de Lado
+    &.lado-esquerdo {
+     right: 0;
+    }
+    &.lado-direito {
+     left: 0;
+    }
+   }
+
+   // O Furo (Vermelho)
+   .porta-furo {
+    width: 15px;
+    height: 15px;
+    background-color: #dc3545; // Vermelho
+    border-radius: 50%;
+    border: 1px solid #6b0a16;
+   }
+  }
+
+  // A área de texto explicativa
+  .cotas-info {
+   background: #f4f7fa;
+   padding: 15px;
+   border-radius: 8px;
+   h3 { margin-top: 0; color: $azul-escuro-framewise; }
+   p { color: $cinza-medio-framewise; font-size: 0.9em; margin-bottom: 5px; }
+  }
+ }
+
+
+ // --- Estilos Padrão do Formulário ---
+ .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+ }
+
+ .form-group {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 15px;
+
+  label {
+   font-weight: bold;
+   font-size: 0.9em;
+   color: $preto-texto-secundario;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select {
+   width: 100%;
+   padding: 12px;
+   border: 1px solid $cinza-claro-framewise;
+   border-radius: 6px;
+   background-color: $branco-puro;
+   box-sizing: border-box;
+   font-size: 1em;
+  }
+ }
+
+ .checkbox-group {
+  display: flex;
+  gap: 25px;
+  margin: 10px 0 20px 0;
+
+  label {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   font-weight: normal;
+   font-size: 1em;
+   color: $preto-texto-secundario;
+   cursor: pointer;
+  }
+ 
+  input[type="checkbox"] {
+   width: 18px;
+   height: 18px;
+  }
+ }
+
+ // 6. Botões de Ação
+ .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid $cinza-claro-framewise;
+
+  button {
+   padding: 12px 25px;
+   border: none;
+   border-radius: 6px;
+   font-weight: bold;
+   font-size: 0.95em;
+   cursor: pointer;
+   transition: background-color 0.3s ease;
+  }
+
+  .btn-cancel {
+   background-color: $cor-perigo;
+   color: $branco-puro;
+   &:hover { background-color: darken($cor-perigo, 10%); }
+  }
+
+  .btn-save {
+   background-color: $cor-sucesso;
+   color: $branco-puro;
+  
+   &:hover { background-color: darken($cor-sucesso, 10%); }
+  
+   &:disabled {
+    background-color: $cinza-medio-framewise;
+    cursor: not-allowed;
+   }
+  }
+ }
+}

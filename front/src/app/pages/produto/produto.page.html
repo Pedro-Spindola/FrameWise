@@ -1,0 +1,76 @@
+<app-nav-bar></app-nav-bar>
+
+<main class="produto-container">
+  
+  <div class="botoes-tipo">
+    <button 
+      (click)="selecionarTipo('Perfil')" 
+      [class.ativo]="tipoProdutoAtivo === 'Perfil'"
+      class="btn-tipo">Perfis</button>
+    <button 
+      (click)="selecionarTipo('Cor')" 
+      [class.ativo]="tipoProdutoAtivo === 'Cor'"
+      class="btn-tipo">Cores</button>
+    <button 
+      (click)="selecionarTipo('Vidro')" 
+      [class.ativo]="tipoProdutoAtivo === 'Vidro'"
+      class="btn-tipo">Vidros</button>
+    <button 
+      (click)="selecionarTipo('Puxador')" 
+      [class.ativo]="tipoProdutoAtivo === 'Puxador'"
+      class="btn-tipo">Puxadores</button>
+  </div>
+
+  <div class="header-pagina">
+    <h1>Cadastro de {{ tipoProdutoAtivo }}</h1>
+    <button (click)="abrirModalNovo()" class="btn-novo">+ Novo {{ tipoProdutoAtivo }}</button>
+  </div>
+
+  <div class="tabela-wrapper">
+    <table class="produto-tabela">
+      
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tipo</th>
+          <th>Nome</th>
+          <th>Valor (R$)</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngIf="listaProdutosExibida.length === 0">
+          <td colspan="5" class="linha-vazia">Nenhum item cadastrado.</td>
+        </tr>
+        
+        <tr *ngFor="let item of listaProdutosExibida">
+          <td>{{ item.id }}</td>
+          <td>{{ tipoProdutoAtivo }}</td>
+          <td>{{ item.nome }}</td>
+          <td>{{ item.valor | currency:'BRL' }}</td>
+          
+          <td class="coluna-acoes">
+            <button (click)="abrirModalEditar(item)" class="btn-acao btn-editar">
+              Editar
+            </button>
+            <button (click)="removerProduto(item)" class="btn-acao btn-remover">
+              Remover
+            </button>
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+</main>
+
+<app-footer></app-footer>
+
+<app-novo-produto
+  *ngIf="exibirModal"
+  [itemParaEditar]="itemSendoEditado"
+  [tipoProduto]="tipoProdutoAtivo"
+  (aoSalvar)="salvarProduto($event)"
+  (aoCancelar)="fecharModal()"
+></app-novo-produto>

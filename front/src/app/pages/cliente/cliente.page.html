@@ -1,0 +1,56 @@
+<app-nav-bar/>
+
+<main class="cliente-container">
+  
+  <div class="header-pagina">
+    <h1>Cadastro de Clientes</h1>
+    <button (click)="abrirModalNovo()" class="btn-novo">+ Novo Cliente</button>
+  </div>
+
+  <div class="tabela-wrapper">
+    <table class="cliente-tabela">
+      
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Documento (CPF/CNPJ)</th>
+          <th>Telefone</th>
+          <th>Email</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngIf="listaClientes.length === 0">
+          <td colspan="5" class="linha-vazia">Nenhum cliente cadastrado.</td>
+        </tr>
+        
+        <tr *ngFor="let cliente of listaClientes">
+          <td>{{ cliente.nome }}</td>
+          <td>{{ cliente.documento }}</td>
+          <td>{{ cliente.telefone }}</td>
+          <td>{{ cliente.email }}</td>
+          
+          <td class="coluna-acoes">
+            <button (click)="abrirModalEditar(cliente)" class="btn-acao btn-editar">
+              Editar
+            </button>
+            <button (click)="removerCliente(cliente)" class="btn-acao btn-remover">
+              Remover
+            </button>
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+</main>
+
+<app-footer/>
+
+<app-novo-cliente
+  *ngIf="exibirModal"
+  [clienteParaEditar]="clienteSendoEditado"
+  (aoSalvar)="salvarCliente($event)"
+  (aoCancelar)="fecharModal()"
+></app-novo-cliente>

@@ -1,0 +1,40 @@
+<app-nav-bar></app-nav-bar>
+
+<main class="home-container">
+  
+  <h1>Bem-vindo ao FrameWise</h1>
+  <p class="subtitulo">Selecione uma opção abaixo para começar</p>
+
+  <div class="menu-grid">
+    
+    <div class="menu-card" [routerLink]="['/registro']">
+      <div class="card-icon">[Ícone]</div> 
+      <a>Orçamentos & Pedidos</a>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-icon">[Ícone]</div>
+      <a>Relatórios</a>
+    </div>
+
+    <div class="menu-card" [routerLink]="['/produto']">
+      <div class="card-icon">[Ícone]</div>
+      <a>Produto</a>
+    </div>
+
+    <div class="menu-card" [routerLink]="['/cliente']">
+      <div class="card-icon">[Ícone]</div>
+      <a>Cliente</a>
+    </div>
+
+    <div class="menu-card" [routerLink]="['/funcionario']">
+      <div class="card-icon">[Ícone]</div>
+      <a>Usuários</a>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-icon">[Ícone]</div>
+      <a>Configuração</a>
+    </div>
+  </div>
+</main>

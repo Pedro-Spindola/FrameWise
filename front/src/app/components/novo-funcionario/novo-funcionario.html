@@ -1,0 +1,38 @@
+<div class="modal-backdrop">
+  <div class="modal-content">
+    
+    <h2>{{ funcionarioParaEditar ? 'Editar Funcionário' : 'Novo Funcionário' }}</h2>
+    
+    <form [formGroup]="formFuncionario" (ngSubmit)="salvar()">
+      
+      <div class="form-group">
+        <label>Nome*:</label>
+        <input type="text" formControlName="nome">
+      </div>
+
+      <div class="form-group">
+        <label>Documento (CPF)*:</label>
+        <input type="text" formControlName="documento">
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+            <label>Telefone*:</label>
+            <input type="text" formControlName="telefone" placeholder="(99) 99999-9999">
+        </div>
+        <div class="form-group">
+            <label>Email*:</label>
+            <input type="email" formControlName="email" placeholder="email@exemplo.com">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" (click)="cancelar()" class="btn-cancel">Cancelar</button>
+        <button type="submit" [disabled]="!formFuncionario.valid" class="btn-save">
+          {{ funcionarioParaEditar ? 'Atualizar' : 'Salvar' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

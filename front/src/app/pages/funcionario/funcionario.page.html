@@ -1,0 +1,55 @@
+<app-nav-bar></app-nav-bar>>
+<main class="funcionario-container">
+  
+  <div class="header-pagina">
+    <h1>Cadastro de Funcionários</h1>
+    <button (click)="abrirModalNovo()" class="btn-novo">+ Novo Funcionário</button>
+  </div>
+
+  <div class="tabela-wrapper">
+    <table class="funcionario-tabela">
+      
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Documento (CPF)</th>
+          <th>Telefone</th>
+          <th>Email</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngIf="listaFuncionarios.length === 0">
+          <td colspan="5" class="linha-vazia">Nenhum funcionário cadastrado.</td>
+        </tr>
+        
+        <tr *ngFor="let funcionario of listaFuncionarios">
+          <td>{{ funcionario.nome }}</td>
+          <td>{{ funcionario.documento }}</td>
+          <td>{{ funcionario.telefone }}</td>
+          <td>{{ funcionario.email }}</td>
+          
+          <td class="coluna-acoes">
+            <button (click)="abrirModalEditar(funcionario)" class="btn-acao btn-editar">
+              Editar
+            </button>
+            <button (click)="removerFuncionario(funcionario)" class="btn-acao btn-remover">
+              Remover
+            </button>
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+</main>
+
+<app-footer></app-footer>
+
+<app-novo-funcionario
+  *ngIf="exibirModal"
+  [funcionarioParaEditar]="funcionarioSendoEditado"
+  (aoSalvar)="salvarFuncionario($event)"
+  (aoCancelar)="fecharModal()"
+></app-novo-funcionario>

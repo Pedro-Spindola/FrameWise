@@ -1,0 +1,115 @@
+@use '../../styles/cor_modelo.scss' as *;
+
+.funcionario-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 30px;
+  min-height: calc(100vh - 140px); 
+}
+
+.header-pagina {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+
+  h1 {
+    color: $azul-escuro-framewise;
+    margin: 0;
+  }
+
+  .btn-novo {
+    background-color: $azul-claro-framewise;
+    color: $branco-puro;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: darken($azul-claro-framewise, 10%);
+    }
+  }
+}
+
+.tabela-wrapper {
+  width: 100%;
+  overflow-x: auto; 
+  background-color: $branco-puro;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.funcionario-tabela {
+  width: 100%;
+  border-collapse: collapse; 
+
+  thead {
+    tr {
+      th {
+        background-color: $azul-escuro-framewise;
+        color: $branco-puro;
+        padding: 15px;
+        text-align: left;
+        font-size: 0.9em;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+    }
+  }
+
+  tbody {
+    tr {
+      &:nth-child(even) {
+        background-color: #f9f9f9;
+      }
+      
+      &:hover {
+        background-color: $cinza-claro-framewise;
+      }
+
+      td {
+        padding: 15px;
+        color: $preto-texto-secundario;
+        vertical-align: middle;
+      }
+    }
+  }
+
+  .linha-vazia {
+    text-align: center;
+    color: $cinza-medio-framewise;
+    font-style: italic;
+    padding: 40px;
+  }
+
+  .coluna-acoes {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn-acao {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9em;
+    text-decoration: none;
+    display: inline-block;
+
+    &.btn-editar {
+      background-color: $cinza-claro-framewise;
+      color: $preto-texto-secundario;
+      &:hover { background-color: darken($cinza-claro-framewise, 10%); }
+    }
+    &.btn-remover {
+      background-color: $cor-cancelado-bg;
+      color: $cor-cancelado-txt;
+      &:hover { background-color: darken($cor-cancelado-bg, 10%); }
+    }
+  }
+}

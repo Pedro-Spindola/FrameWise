@@ -1,0 +1,102 @@
+@use '../../styles/cor_modelo.scss' as *;
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: $branco-puro;
+  padding: 25px 30px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 600px; 
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+
+  h2 {
+    color: $azul-escuro-framewise;
+    margin-top: 0;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid $cinza-claro-framewise;
+  }
+}
+
+form {
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .form-group {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 15px; 
+
+    label {
+      font-weight: bold;
+      font-size: 0.9em;
+      color: $preto-texto-secundario;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 12px; 
+      border: 1px solid $cinza-claro-framewise; 
+      border-radius: 6px; 
+      background-color: $branco-puro;
+      box-sizing: border-box;
+      font-size: 1em;
+    }
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid $cinza-claro-framewise;
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 0.95em;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-cancel {
+      background-color: $cor-perigo;
+      color: $branco-puro;
+      &:hover { background-color: darken($cor-perigo, 10%); }
+    }
+
+    .btn-save {
+      background-color: $cor-sucesso;
+      color: $branco-puro;
+      
+      &:hover { background-color: darken($cor-sucesso, 10%); }
+      
+      &:disabled {
+        background-color: $cinza-medio-framewise;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
