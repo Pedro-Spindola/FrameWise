@@ -9,6 +9,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { Footer } from "../../components/footer/footer";
 import { NovoProduto } from "../../components/novo-produto/novo-produto";
 import { NavBar } from "../../components/nav-bar/nav-bar";
+import { RouterLink } from '@angular/router';
 
 
 // Definimos um tipo para clareza
@@ -18,7 +19,7 @@ type ProdutoGenerico = TipoPerfil | CorPerfil | TipoVidro | TipoPuxador;
 
 @Component({
   selector: 'app-produto',
-  imports: [CommonModule, ReactiveFormsModule, Footer, NovoProduto, NavBar],
+  imports: [CommonModule, ReactiveFormsModule, Footer, NovoProduto, NavBar, RouterLink],
   templateUrl: './produto.page.html',
   styleUrl: './produto.page.scss',
 })

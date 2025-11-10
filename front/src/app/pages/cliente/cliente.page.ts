@@ -1,72 +1,98 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Cliente } from '../../model/Cliente';
 import { DB_FALSO } from '../../testeI';
 import { Footer } from "../../components/footer/footer";
 import { NavBar } from "../../components/nav-bar/nav-bar";
 import { NovoCliente } from "../../components/novo-cliente/novo-cliente";
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { ClienteService } from '../../services/cliente-service';
 
 @Component({
   selector: 'app-cliente',
-  imports: [CommonModule, Footer, NavBar, NovoCliente],
+  imports: [CommonModule, Footer, NavBar, NovoCliente, RouterLink],
   templateUrl: './cliente.page.html',
   styleUrl: './cliente.page.scss',
 })
-export class ClientePage {
+export class ClientePage implements OnInit {
   listaClientes: Cliente[] = [];
 
   // Variáveis para controlar o modal
   exibirModal: boolean = false;
-  clienteSendoEditado: Cliente | null = null;
+  clienteSendoEditado: boolean = false;
+  clienteParaAtualizar: Cliente | null = null;
 
-  constructor() { }
+  constructor(private clienteService: ClienteService) { }
 
   ngOnInit(): void {
-    // Carrega a lista de clientes do nosso DB Falso
-    this.listaClientes = [...DB_FALSO.clientes]; // Cria uma cópia
+    this.clienteService.findAll().subscribe({
+      next: (dadosApi) => {
+        this.listaClientes = dadosApi;
+        this.clienteService.adicionarClientes(dadosApi);
+        console.log('Clientes carregado com sucesso: ', this.listaClientes);
+      },
+      error: (erro) => {
+        console.error('Falha ao carregar a lista de clientes.', erro);
+      }
+    })
   }
 
   // --- Funções de Controle do Modal ---
 
   abrirModalNovo() {
-    this.clienteSendoEditado = null;
+    this.clienteParaAtualizar = null;
     this.exibirModal = true;
+    this.clienteSendoEditado = false;
   }
 
   abrirModalEditar(cliente: Cliente) {
-    this.clienteSendoEditado = cliente; // Guarda a referência do cliente original
+    this.clienteParaAtualizar = cliente;
     this.exibirModal = true;
+    this.clienteSendoEditado = true;
   }
 
   fecharModal() {
     this.exibirModal = false;
-    this.clienteSendoEditado = null;
+    this.clienteParaAtualizar = null;
+    this.clienteSendoEditado = false;
   }
 
   // --- Funções de Ação (CRUD) ---
 
   salvarCliente(clienteSalvo: Cliente) {
-    if (this.clienteSendoEditado) {
-      // MODO EDIÇÃO
-      // Encontra o índice do cliente original e o substitui
-      const index = this.listaClientes.indexOf(this.clienteSendoEditado);
-      if (index > -1) {
-        this.listaClientes[index] = clienteSalvo;
+    if(this.clienteSendoEditado){
+      if (this.clienteParaAtualizar?.id == null) {
+        throw new Error('O ID do cliente não pode ser nulo ao tentar salvar.');
       }
-    } else {
-      // MODO NOVO
-      // Adiciona o novo cliente na lista
-      this.listaClientes.push(clienteSalvo);
+      this.clienteService.update(clienteSalvo, this.clienteParaAtualizar.id).subscribe({
+        next: (resposta) => {
+          console.log('Cliente atualizar com sucesso! Nome do Cliente:', resposta.nome);
+          this.clienteService.findAll().subscribe({
+            next: (dadosApi) => this.listaClientes = dadosApi
+          });
+          this.fecharModal();
+        },
+        error: (erro) => {
+          console.error('Erros ao atualizar um cliente: ', erro);
+        }
+      })
+    }else{
+      this.clienteService.create(clienteSalvo).subscribe({
+        next: (resposta) => {
+          console.log('Cliente cadastrado com sucesso! Nome do Cliente:', resposta.nome);
+          this.clienteService.findAll().subscribe({
+            next: (dadosApi) => this.listaClientes = dadosApi
+          });
+          this.fecharModal();
+        },
+        error: (erro) => {
+          console.error('Erros ao cadastrar um cliente: ', erro);
+        }
+      })
     }
-
-    this.fecharModal(); // Fecha o popup
   }
 
   removerCliente(clienteParaRemover: Cliente) {
-    // Simplesmente filtra a lista, removendo o cliente
-    this.listaClientes = this.listaClientes.filter(c => c !== clienteParaRemover);
-    
-    // Alerta (como combinado)
-    alert(`Cliente "${clienteParaRemover.nome}" removido (simulação).`);
+    console.log("Metodo para inativa um cliente.")
   }
 }

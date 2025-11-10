@@ -3,6 +3,7 @@
 <main class="cliente-container">
   
   <div class="header-pagina">
+    <a [routerLink]="['/']" class="btn-novo">Voltar</a>
     <h1>Cadastro de Clientes</h1>
     <button (click)="abrirModalNovo()" class="btn-novo">+ Novo Cliente</button>
   </div>
@@ -50,7 +51,7 @@
 
 <app-novo-cliente
   *ngIf="exibirModal"
-  [clienteParaEditar]="clienteSendoEditado"
+  [clienteParaAtualizar]="clienteParaAtualizar"
   (aoSalvar)="salvarCliente($event)"
   (aoCancelar)="fecharModal()"
 ></app-novo-cliente>

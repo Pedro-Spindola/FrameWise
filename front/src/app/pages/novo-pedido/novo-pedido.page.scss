@@ -1,4 +1,5 @@
 @use '../../styles/cor_modelo.scss' as *;
+@use "sass:color";
 
 // 3. Container Principal da Página
 .container {
@@ -6,14 +7,38 @@
   margin: 0 auto;
   padding: 30px;
   // Garante que o footer fique no final em páginas curtas
-  min-height: calc(100vh - 140px); // (100% altura - 70px navbar - 70px footer)
+  min-height: calc(100vh - 120px); // (100% altura - 70px navbar - 70px footer)
   box-sizing: border-box;
 
-  h1 {
-    color: $azul-escuro-framewise;
-    margin-top: 0;
+  .topico{
+    display: flex;
+    justify-content: start;
+    align-items: center;
     margin-bottom: 25px;
+
+    .btn-novo {
+      background-color: $azul-claro-framewise;
+      color: $branco-puro;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+
+      &:hover {
+        background-color: color.adjust($azul-claro-framewise, $lightness: -10%);
+      }
+    }
+
+    h1 {
+      color: $azul-escuro-framewise;
+      margin: 0;
+      margin-left: 50px;
+    }
   }
+
 }
 
 // 4. Estilos do Formulário
@@ -91,7 +116,7 @@ form {
     transition: background-color 0.3s ease;
 
     &:hover {
-      background-color: darken($azul-claro-framewise, 10%);
+      background-color: color.adjust($azul-claro-framewise, $lightness: -10%);
     }
   }
 
@@ -154,13 +179,13 @@ form {
   .btn-edit {
     background-color: $cor-aviso;
     color: $cor-aviso-texto;
-    &:hover { background-color: darken($cor-aviso, 10%); }
+    &:hover { background-color: color.adjust($cor-aviso, $lightness: -10%);}
   }
 
   .btn-remove {
     background-color: $cor-perigo;
     color: $branco-puro;
-    &:hover { background-color: darken($cor-perigo, 10%); }
+    &:hover { background-color: color.adjust($cor-perigo, $lightness: -10%);}
   }
 
   .aviso-vazio {
@@ -215,7 +240,7 @@ form {
     transition: background-color 0.3s ease;
 
     &:hover {
-      background-color: darken($cor-sucesso, 10%);
+      background-color: color.adjust($cor-sucesso, $lightness: -10%);
     }
   }
 }

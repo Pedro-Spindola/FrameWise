@@ -1,4 +1,5 @@
 @use '../../styles/cor_modelo.scss' as *;
+@use "sass:color";
 
 .modal-backdrop {
   position: fixed;
@@ -81,13 +82,13 @@ form {
     .btn-cancel {
       background-color: $cor-perigo;
       color: $branco-puro;
-      &:hover { background-color: darken($cor-perigo, 10%); }
+      &:hover { background-color: color.adjust($cor-perigo, $lightness: -10%);}
     }
 
     .btn-save {
       background-color: $cor-sucesso;
       color: $branco-puro;
-      &:hover { background-color: darken($cor-sucesso, 10%); }
+      &:hover { background-color: color.adjust($cor-sucesso, $lightness: -10%);}
       &:disabled {
         background-color: $cinza-medio-framewise;
         cursor: not-allowed;

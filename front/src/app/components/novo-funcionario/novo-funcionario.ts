@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Funcionario } from '../../model/Funcionario';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-novo-funcionario',
@@ -10,7 +10,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
   styleUrl: './novo-funcionario.scss',
 })
 export class NovoFuncionario {
-  @Input() funcionarioParaEditar: Funcionario | null = null;
+  @Input() funcionarioParaAtualizar: Funcionario | null = null;
   
   @Output() aoSalvar = new EventEmitter<Funcionario>();
   @Output() aoCancelar = new EventEmitter<void>();
@@ -22,19 +22,32 @@ export class NovoFuncionario {
       nome: ['', Validators.required],
       telefone: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
-      documento: ['', Validators.required] 
-    });
+      documento: ['', Validators.required],
+      senha: ['', [Validators.required, Validators.minLength(6)]],
+      confirmarSenha: ['', [Validators.required, Validators.minLength(6)]]
+    }, { validators: this.senhasIguaisValidator });
   }
 
   ngOnInit(): void {
-    if (this.funcionarioParaEditar) {
-      this.formFuncionario.patchValue(this.funcionarioParaEditar);
+    if (this.funcionarioParaAtualizar) {
+      this.formFuncionario.patchValue(this.funcionarioParaAtualizar);
     }
+  }
+
+  senhasIguaisValidator(formGroup: AbstractControl): ValidationErrors | null {
+    const senha = formGroup.get('senha')?.value;
+    const confirmarSenha = formGroup.get('confirmarSenha')?.value;
+
+    if (senha && confirmarSenha && senha !== confirmarSenha) {
+      return { senhasDiferentes: true };
+    }
+    return null;
   }
 
   salvar() {
     if (this.formFuncionario.valid) {
-      this.aoSalvar.emit(this.formFuncionario.value as Funcionario);
+      const { confirmarSenha, ...dadosFuncionario } = this.formFuncionario.value;
+      this.aoSalvar.emit(dadosFuncionario as Funcionario);
     } else {
       alert('Por favor, preencha todos os campos obrigatórios.');
     }

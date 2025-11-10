@@ -8,11 +8,11 @@ import { CommonModule } from '@angular/common';
 import { NovoItemPage } from "../../components/novo-item/novo-item.page";
 import { NavBar } from "../../components/nav-bar/nav-bar";
 import { Footer } from "../../components/footer/footer";
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-novo-pedido',
-  imports: [CommonModule, ReactiveFormsModule, NovoItemPage, NavBar, Footer],
+  imports: [CommonModule, ReactiveFormsModule, NovoItemPage, NavBar, Footer, RouterLink],
   templateUrl: './novo-pedido.page.html',
   styleUrl: './novo-pedido.page.scss',
 })

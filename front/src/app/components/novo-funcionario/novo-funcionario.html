@@ -1,7 +1,7 @@
 <div class="modal-backdrop">
   <div class="modal-content">
     
-    <h2>{{ funcionarioParaEditar ? 'Editar Funcionário' : 'Novo Funcionário' }}</h2>
+    <h2>{{ funcionarioParaAtualizar ? 'Editar Funcionário' : 'Novo Funcionário' }}</h2>
     
     <form [formGroup]="formFuncionario" (ngSubmit)="salvar()">
       
@@ -26,10 +26,21 @@
         </div>
       </div>
 
+      <div class="row">
+        <div class="form-group">
+            <label>Senha*:</label>
+            <input type="password" formControlName="senha" placeholder="password">
+        </div>
+        <div class="form-group">
+            <label>Confirmar Senha*:</label>
+            <input type="password" formControlName="confirmarSenha" placeholder="password">
+        </div>
+      </div>
+
       <div class="actions">
         <button type="button" (click)="cancelar()" class="btn-cancel">Cancelar</button>
         <button type="submit" [disabled]="!formFuncionario.valid" class="btn-save">
-          {{ funcionarioParaEditar ? 'Atualizar' : 'Salvar' }}
+          {{ funcionarioParaAtualizar ? 'Atualizar' : 'Salvar' }}
         </button>
       </div>
 

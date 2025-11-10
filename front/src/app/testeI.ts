@@ -29,8 +29,8 @@ const mockClientes: Cliente[] = [
 ];
 
 const mockFuncionarios: Funcionario[] = [
-  { nome: 'Carlos Vendedor', telefone: '11 99999-0000', email: 'joao@gmail.com', documento: '123.456.789-00' },
-  { nome: 'Ana Gerente', telefone: '21 98888-7777', email: 'maria@hotmail.com', documento: '987.654.321-11' }
+  { nome: 'Carlos Vendedor', telefone: '11 99999-0000', email: 'joao@gmail.com', documento: '123.456.789-00', senha: '123123123'},
+  { nome: 'Ana Gerente', telefone: '21 98888-7777', email: 'maria@hotmail.com', documento: '987.654.321-11', senha: '123123123'}
 ];
 
 const mockPerfis: TipoPerfil[] = [

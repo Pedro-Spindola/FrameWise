@@ -1,10 +1,11 @@
 @use '../../styles/cor_modelo.scss' as *;
+@use "sass:color";
 
 .registro-container {
   max-width: 1440px;
   margin: 0 auto;
   padding: 30px;
-  min-height: calc(100vh - 140px); // (100% altura - navbar - footer)
+  min-height: calc(100vh - 120px); // (100% altura - navbar - footer)
 }
 
 .header-pagina {
@@ -13,7 +14,7 @@
   align-items: center;
   margin-bottom: 25px;
 
-  h1 {
+  h1 { 
     color: $azul-escuro-framewise;
     margin: 0;
   }
@@ -28,7 +29,7 @@
     transition: background-color 0.3s ease;
 
     &:hover {
-      background-color: darken($azul-claro-framewise, 10%);
+      background-color: color.adjust($azul-claro-framewise, $lightness: -10%);
     }
   }
 }
@@ -125,12 +126,12 @@
     &.btn-editar {
       background-color: $cinza-claro-framewise;
       color: $preto-texto-secundario;
-      &:hover { background-color: darken($cinza-claro-framewise, 10%); }
+      &:hover { background-color: color.adjust($cinza-claro-framewise, $lightness: -10%);}
     }
     &.btn-remover {
       background-color: $cor-cancelado-bg;
       color: $cor-cancelado-txt;
-      &:hover { background-color: darken($cor-cancelado-bg, 10%); }
+      &:hover { background-color: color.adjust($cor-cancelado-bg, $lightness: -10%);}
     }
   }
 }

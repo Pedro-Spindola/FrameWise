@@ -1,10 +1,11 @@
 @use '../../styles/cor_modelo.scss' as *;
+@use "sass:color";
 
 .produto-container {
   max-width: 1440px;
   margin: 0 auto;
   padding: 30px;
-  min-height: calc(100vh - 140px); 
+  min-height: calc(100vh - 120px); 
 }
 
 // Estilo para os 4 botões de navegação
@@ -64,7 +65,7 @@
     transition: background-color 0.3s ease;
 
     &:hover {
-      background-color: darken($azul-claro-framewise, 10%);
+      background-color: color.adjust($azul-claro-framewise, $lightness: -10%);
     }
   }
 }
@@ -138,12 +139,12 @@
     &.btn-editar {
       background-color: $cinza-claro-framewise;
       color: $preto-texto-secundario;
-      &:hover { background-color: darken($cinza-claro-framewise, 10%); }
+      &:hover { background-color: color.adjust($cinza-claro-framewise, $lightness: -10%);}
     }
     &.btn-remover {
       background-color: $cor-cancelado-bg;
       color: $cor-cancelado-txt;
-      &:hover { background-color: darken($cor-cancelado-bg, 10%); }
+      &:hover { background-color: color.adjust($cor-cancelado-bg, $lightness: -10%);}
     }
   }
 }

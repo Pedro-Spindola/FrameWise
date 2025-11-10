@@ -11,7 +11,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 })
 export class NovoCliente implements OnInit {
   // 1. Recebe o cliente para editar (se for null, é um novo cliente)
-  @Input() clienteParaEditar: Cliente | null = null;
+  @Input() clienteParaAtualizar: Cliente | null = null;
   
   // 2. Eventos para avisar a página-pai
   @Output() aoSalvar = new EventEmitter<Cliente>();
@@ -31,8 +31,8 @@ export class NovoCliente implements OnInit {
 
   ngOnInit(): void {
     // 3. Se recebemos um cliente, preenchemos o formulário
-    if (this.clienteParaEditar) {
-      this.formCliente.patchValue(this.clienteParaEditar);
+    if (this.clienteParaAtualizar) {
+      this.formCliente.patchValue(this.clienteParaAtualizar);
     }
   }
 

@@ -2,6 +2,7 @@
 <main class="funcionario-container">
   
   <div class="header-pagina">
+    <a [routerLink]="['/']" class="btn-novo">Voltar</a>
     <h1>Cadastro de Funcionários</h1>
     <button (click)="abrirModalNovo()" class="btn-novo">+ Novo Funcionário</button>
   </div>
@@ -49,7 +50,7 @@
 
 <app-novo-funcionario
   *ngIf="exibirModal"
-  [funcionarioParaEditar]="funcionarioSendoEditado"
+  [funcionarioParaAtualizar]="funcionarioParaAtualizar"
   (aoSalvar)="salvarFuncionario($event)"
   (aoCancelar)="fecharModal()"
 ></app-novo-funcionario>

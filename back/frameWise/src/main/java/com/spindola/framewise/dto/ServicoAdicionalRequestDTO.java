@@ -1,0 +1,8 @@
+package com.spindola.framewise.dto;
+
+import java.math.BigDecimal;
+
+public record ServicoAdicionalRequestDTO(
+    String nome,
+    BigDecimal valor
+) {}
